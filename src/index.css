@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #061020;
+  --color-navy-900: #0a192f;
+  --color-navy-800: #112a4a;
+  --color-navy-700: #1b3d6b;
+  --color-electric-600: #0052d4;
+  --color-electric-500: #0066ff;
+  --color-electric-400: #3385ff;
+  --color-cyan-600: #0284c7;
+  --color-cyan-500: #06b6d4;
+  --color-cyan-400: #22d3ee;
+  --color-surface-canvas: #f4f7fc;
+  --color-surface-card: #ffffff;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes wave-slide-x {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes wave-slide-x-rev {
+  0% {
+    transform: translateX(220%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes wave-shimmer-track {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+/* Crisp colorful outline with lightweight mechanical traveling light-waves */
+.mechanical-wave-box {
+  position: relative;
+  border-radius: 1.25rem;
+  padding: 2.5px;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    #0a192f 0%,
+    #0052d4 28%,
+    #06b6d4 52%,
+    #6366f1 76%,
+    #0ea5e9 100%
+  );
+  box-shadow:
+    0 12px 28px -14px rgba(0, 82, 212, 0.2),
+    0 2px 10px -4px rgba(6, 182, 212, 0.14);
+}
+
+.mechanical-wave-box::before,
+.mechanical-wave-box::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 45%;
+  height: 3.5px;
+  pointer-events: none;
+  z-index: 2;
+  will-change: transform;
+}
+
+.mechanical-wave-box::before {
+  top: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #22d3ee 40%,
+    #ffffff 55%,
+    #38bdf8 75%,
+    transparent 100%
+  );
+  animation: wave-slide-x 4.2s ease-in-out infinite;
+}
+
+.mechanical-wave-box::after {
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #34d399 35%,
+    #ffffff 52%,
+    #60a5fa 72%,
+    transparent 100%
+  );
+  animation: wave-slide-x-rev 4.8s ease-in-out infinite;
+}
+
+.mechanical-wave-box-inner {
+  position: relative;
+  z-index: 1;
+  border-radius: calc(1.25rem - 2.5px);
+  background: #ffffff;
+}
+
+.wave-accent-track {
+  position: relative;
+  height: 2px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.wave-accent-strip {
+  position: absolute;
+  inset: 0;
+  width: 200%;
+  background: linear-gradient(
+    90deg,
+    #0052d4,
+    #06b6d4,
+    #6366f1,
+    #0ea5e9,
+    #0052d4,
+    #06b6d4,
+    #6366f1,
+    #0ea5e9,
+    #0052d4
+  );
+  animation: wave-shimmer-track 7s linear infinite;
+  will-change: transform;
+}
+
+/* Subtle dot-grid engineering canvas texture for cover / workspace depth */
+.academic-grid-bg {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(10, 25, 47, 0.065) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* Subtle custom scrollbars for horizontal data tables on small phones */
+.clean-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.clean-scroll::-webkit-scrollbar-track {
+  background: rgba(10, 25, 47, 0.04);
+  border-radius: 9999px;
+}
+.clean-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 82, 212, 0.28);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mechanical-wave-box::before,
+  .mechanical-wave-box::after,
+  .wave-accent-strip {
+    animation: none;
+  }
+}

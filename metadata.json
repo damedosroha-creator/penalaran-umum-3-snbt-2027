@@ -1,0 +1,6 @@
+{
+  "name": "PENALARAN UMUM GACOR MISTER JONAS 3",
+  "description": "MASTERING GENERAL REASONING FOR SNBT 2027 — Aplikasi latihan dan try out Penalaran Umum HOTS interaktif dengan pembahasan formal dan cara cepat, narator suara multibahasa, serta estimasi skor IRT 200-800.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
